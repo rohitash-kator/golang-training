@@ -1,0 +1,6 @@
+Revenue: 1000.0
+Expenses: 50.0
+Tax Rate: 25.0
+Earnings before taxes: 950.0
+Earnings after taxes (profit): 712.5
+ratio (EBT/Profit): 1.333
