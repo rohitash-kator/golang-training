@@ -31,6 +31,7 @@ func (u *User) OutputUserDetails() {
 	fmt.Println(u.firstName, u.lastName, u.birthDate, u.createdAt)
 }
 
+// Important: Must use the reference while working with the struct to update itself
 func (u *User) ClearUserName() {
 	u.firstName = ""
 	u.lastName = ""
