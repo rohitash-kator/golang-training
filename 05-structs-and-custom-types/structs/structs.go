@@ -23,12 +23,18 @@ func main() {
 	// 	time.Now(),
 	// }
 
-	// ... do something awesome with that gathered data!
-
 	if err != nil {
 		fmt.Println(err)
 		return
 	}
+
+	admin := user.NewAdmin("test@test.com", "test@123")
+
+	admin.OutputUserDetails()
+	admin.ClearUserName()
+	admin.OutputUserDetails()
+
+	// ... do something awesome with that gathered data!
 
 	appUser.OutputUserDetails()
 	appUser.ClearUserName()

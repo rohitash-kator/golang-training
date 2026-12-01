@@ -13,6 +13,18 @@ type User struct {
 	createdAt time.Time
 }
 
+// type Admin struct {
+// 	Email    string
+// 	Password string
+// 	User     User // Explicit struct embedding similar to inheritance
+// }
+
+type Admin struct {
+	Email    string
+	Password string
+	User     // Anonymous struct embedding (don't have the name of the embedded struct name)
+}
+
 func (u *User) OutputUserDetails() {
 	// ...
 
@@ -22,6 +34,19 @@ func (u *User) OutputUserDetails() {
 func (u *User) ClearUserName() {
 	u.firstName = ""
 	u.lastName = ""
+}
+
+func NewAdmin(email, password string) Admin {
+	return Admin{
+		Email:    email,
+		Password: password,
+		User: User{
+			firstName: "ADMIN",
+			lastName:  "ADMIN",
+			birthDate: "---",
+			createdAt: time.Now(),
+		},
+	}
 }
 
 func New(firstName, lastName, birthDate string) (*User, error) {
