@@ -29,6 +29,11 @@ type Outputtable interface {
 // }
 
 func main() {
+
+	printSomething(1)
+	printSomething("Hello")
+	printSomething(1.5)
+
 	title, content := getNoteData()
 	todoText := getUserInput("Enter Todo text: ")
 
@@ -58,6 +63,10 @@ func main() {
 		return
 	}
 
+}
+
+func printSomething(value interface{}) { // Alternative: Can be used `any` instead of `interface{}` to assign any type
+	fmt.Println(value)
 }
 
 func outputData(data Outputtable) error {
