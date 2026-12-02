@@ -44,6 +44,8 @@ func main() {
 		return
 	}
 
+	printSomething(todo)
+
 	userNote, err := note.New(title, content)
 
 	if err != nil {
@@ -66,7 +68,14 @@ func main() {
 }
 
 func printSomething(value interface{}) { // Alternative: Can be used `any` instead of `interface{}` to assign any type
-	fmt.Println(value)
+	switch value.(type) {
+	case int:
+		fmt.Println("Integer:", value)
+	case float64:
+		fmt.Println("Float:", value)
+	case string:
+		fmt.Println("String:", value)
+	}
 }
 
 func outputData(data Outputtable) error {
