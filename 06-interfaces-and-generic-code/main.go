@@ -14,6 +14,20 @@ type Saver interface {
 	Save() error
 }
 
+// type Displayer interface {
+// 	Display()
+// }
+
+type Outputtable interface {
+	Saver
+	Display()
+}
+
+// type Outputtable interface {
+// 	Save() error
+// 	Display()
+// }
+
 func main() {
 	title, content := getNoteData()
 	todoText := getUserInput("Enter Todo text: ")
@@ -32,15 +46,13 @@ func main() {
 		return
 	}
 
-	todo.Display()
-	err = saveData(todo)
+	err = outputData(todo)
 
 	if err != nil {
 		return
 	}
 
-	userNote.Display()
-	err = saveData(userNote)
+	err = outputData(userNote)
 
 	if err != nil {
 		return
@@ -48,15 +60,20 @@ func main() {
 
 }
 
+func outputData(data Outputtable) error {
+	data.Display()
+	return saveData(data)
+}
+
 func saveData(data Saver) error {
 	err := data.Save()
 
 	if err != nil {
-		fmt.Println("Saving the note failed!")
+		fmt.Println("Saving the data failed!")
 		return err
 	}
 
-	fmt.Println("Saving the note succeeded!")
+	fmt.Println("Saving the data succeeded!")
 	return nil
 }
 
