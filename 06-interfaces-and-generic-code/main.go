@@ -1,0 +1,89 @@
+package main
+
+import (
+	"bufio"
+	"fmt"
+	"os"
+	"strings"
+
+	"example.com/interfaces/note"
+	"example.com/interfaces/todo"
+)
+
+type Saver interface {
+	Save() error
+}
+
+func main() {
+	title, content := getNoteData()
+	todoText := getUserInput("Enter Todo text: ")
+
+	todo, err := todo.New(todoText)
+
+	if err != nil {
+		fmt.Println(err)
+		return
+	}
+
+	userNote, err := note.New(title, content)
+
+	if err != nil {
+		fmt.Println(err)
+		return
+	}
+
+	todo.Display()
+	err = saveData(todo)
+
+	if err != nil {
+		return
+	}
+
+	userNote.Display()
+	err = saveData(userNote)
+
+	if err != nil {
+		return
+	}
+
+}
+
+func saveData(data Saver) error {
+	err := data.Save()
+
+	if err != nil {
+		fmt.Println("Saving the note failed!")
+		return err
+	}
+
+	fmt.Println("Saving the note succeeded!")
+	return nil
+}
+
+func getNoteData() (string, string) {
+	title := getUserInput("Enter note title: ")
+	content := getUserInput("Enter note content: ")
+
+	return title, content
+}
+
+func getUserInput(prompt string) string {
+	fmt.Print(prompt)
+
+	// Can be used only for single word
+	// var inputValue string
+	// fmt.Scanln(&inputValue)
+
+	// For longer text input having spaces and much more
+	reader := bufio.NewReader(os.Stdin)
+	text, err := reader.ReadString('\n')
+
+	if err != nil {
+		return ""
+	}
+
+	text = strings.TrimSuffix(text, "\n")
+	text = strings.TrimSuffix(text, "\r")
+
+	return text
+}
