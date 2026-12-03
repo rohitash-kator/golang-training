@@ -27,4 +27,9 @@ func main() {
 	fmt.Println(prices[2])
 	fmt.Println(productNames)
 	fmt.Println(productList)
+
+	featurePrices := prices[1:3] // Slice -> extracts elements from the start index up to the last index, excluding the the last index element
+
+	fmt.Println(featurePrices)
+
 }
