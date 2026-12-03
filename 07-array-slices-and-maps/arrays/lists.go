@@ -28,8 +28,15 @@ func main() {
 	fmt.Println(productNames)
 	fmt.Println(productList)
 
-	featurePrices := prices[1:3] // Slice -> extracts elements from the start index up to the last index, excluding the the last index element
+	featurePrices := prices[1:3]          // Slice -> extracts elements from the start index up to the last index, excluding the the last index element (Highest index could be the length of the array)
+	newFeaturePrices := prices[:5]        // Slice from the begin up to the provided index
+	anotherNewFeaturePrices := prices[2:] // Slice from the provided index up to the last index
+
+	highlightedPrices := featurePrices[:1] // Slice from a slice
 
 	fmt.Println(featurePrices)
+	fmt.Println(newFeaturePrices)
+	fmt.Println(anotherNewFeaturePrices)
+	fmt.Println(highlightedPrices)
 
 }
