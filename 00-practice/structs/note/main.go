@@ -6,7 +6,7 @@ import (
 	"os"
 	"strings"
 
-	"example.com/note/note"
+	"example.com/note_practice/note"
 )
 
 func main() {
