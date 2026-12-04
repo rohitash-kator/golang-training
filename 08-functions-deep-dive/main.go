@@ -2,6 +2,8 @@ package main
 
 import "fmt"
 
+type TransformFn func(int) int
+
 func main() {
 	numbers := []int{1, 2, 3, 4}
 
@@ -12,11 +14,11 @@ func main() {
 	fmt.Println(tripled)
 }
 
-func doubleNumbers(numbers *[]int, multiplier func(int) int) []int {
+func doubleNumbers(numbers *[]int, transform TransformFn) []int {
 	dNumbers := []int{}
 
 	for _, val := range *numbers {
-		dNumbers = append(dNumbers, multiplier(val))
+		dNumbers = append(dNumbers, transform(val))
 	}
 
 	return dNumbers
