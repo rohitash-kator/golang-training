@@ -8,14 +8,9 @@ func main() {
 	double := createTransformer(2)
 	triple := createTransformer(3)
 
-	transformed := transformNumbers(&numbers, func(num int) int {
-		return num * 2
-	})
-
 	doubled := transformNumbers(&numbers, double)
 	tripled := transformNumbers(&numbers, triple)
 
-	fmt.Println(transformed)
 	fmt.Println(doubled)
 	fmt.Println(tripled)
 
