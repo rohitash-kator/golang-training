@@ -2,8 +2,6 @@ package main
 
 import "fmt"
 
-type TransformFn func(int) int
-
 func main() {
 	numbers := []int{1, 2, 3, 4}
 
@@ -15,7 +13,7 @@ func main() {
 
 }
 
-func transformNumbers(numbers *[]int, transform TransformFn) []int {
+func transformNumbers(numbers *[]int, transform func(int) int) []int {
 	dNumbers := []int{}
 
 	for _, val := range *numbers {
