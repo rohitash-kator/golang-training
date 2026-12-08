@@ -10,9 +10,11 @@ import (
 func main() {
 	taxRates := []float64{0, 7, 10, 15}
 	doneChannels := make([]chan bool, len(taxRates))
+	errorChannels := make([]chan error, len(taxRates))
 
 	for index, taxRate := range taxRates {
 		doneChannels[index] = make(chan bool)
+		errorChannels[index] = make(chan error)
 		fm := files_manager.New("prices.txt", fmt.Sprintf("result_%.0f.json", taxRate))
 		priceJob, err := prices.NewTaxIncludedPriceJob(fm, taxRate)
 
@@ -24,7 +26,7 @@ func main() {
 			return
 		}
 
-		go priceJob.Process(doneChannels[index])
+		go priceJob.Process(doneChannels[index], errorChannels[index])
 		// if err != nil {
 		// 	fmt.Println("Could not process the job")
 		// 	fmt.Println(err)

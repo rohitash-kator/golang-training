@@ -32,11 +32,13 @@ func (job *TaxIncludedPriceJob) LoadPrices() error {
 	return nil
 }
 
-func (job *TaxIncludedPriceJob) Process(done chan bool) {
+func (job *TaxIncludedPriceJob) Process(done chan bool, errorChannel chan error) {
 	err := job.LoadPrices()
 
 	if err != nil {
 		// return err
+		errorChannel <- err
+		return
 	}
 
 	result := make(map[string]string)
