@@ -35,6 +35,8 @@ func (job *TaxIncludedPriceJob) LoadPrices() error {
 func (job *TaxIncludedPriceJob) Process(done chan bool, errorChannel chan error) {
 	err := job.LoadPrices()
 
+	// errorChannel <- errors.New("An error!")
+
 	if err != nil {
 		// return err
 		errorChannel <- err
