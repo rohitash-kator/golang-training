@@ -34,8 +34,15 @@ func main() {
 		// }
 	}
 
-	for _, done := range doneChannels {
-		<-done
+	for index := range taxRates {
+		select {
+		case err := <-errorChannels[index]:
+			if err != nil {
+				fmt.Println(err)
+			}
+		case <-doneChannels[index]:
+			fmt.Println("Done!")
+		}
 	}
 
 }
