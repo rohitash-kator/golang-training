@@ -48,7 +48,7 @@ func VerifyToken(token string) (int64, error) {
 		return 0, errors.New("Invalid token claims")
 	}
 
-	// email := claims["email"].(string)
+	// email := string(claims["email"].(string))
 	userId := int64((claims["userId"]).(float64))
 
 	return userId, nil

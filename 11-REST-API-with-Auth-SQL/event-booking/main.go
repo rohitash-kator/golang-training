@@ -15,7 +15,8 @@ func main() {
 		ctx.JSON(200, gin.H{"message": "Server is working"})
 	})
 
-	routes.RegisterRoutes(app)
+	apiGroup := app.Group("/api")
+	routes.RegisterRoutes(apiGroup)
 
 	app.Run(":8080") // localhost:8080
 

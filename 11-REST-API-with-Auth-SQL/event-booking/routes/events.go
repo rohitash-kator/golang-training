@@ -4,10 +4,8 @@ import (
 	"fmt"
 	"net/http"
 	"strconv"
-	"strings"
 
 	"example.com/event-booking/models"
-	"example.com/event-booking/utils"
 	"github.com/gin-gonic/gin"
 )
 
@@ -42,33 +40,16 @@ func getEvent(ctx *gin.Context) {
 }
 
 func createEvent(ctx *gin.Context) {
-	tokenString := ctx.Request.Header.Get("Authorization")
-
-	token := strings.Split(tokenString, "Bearer ")[1]
-
-	if token == "" {
-		ctx.JSON(http.StatusUnauthorized, gin.H{"message": "Not authorized."})
-		return
-	}
-
-	userId, err := utils.VerifyToken(token)
-
-	if err != nil {
-		fmt.Println(err)
-		ctx.JSON(http.StatusUnauthorized, gin.H{"message": "Not authorized."})
-		return
-	}
-
 	var event models.Event
 
-	err = ctx.ShouldBindJSON(&event)
+	err := ctx.ShouldBindJSON(&event)
 	if err != nil {
 		fmt.Println(err)
 		ctx.JSON(http.StatusBadRequest, gin.H{"message": "Could not parse request data!"})
 		return
 	}
 
-	event.UserId = userId
+	event.UserId = ctx.GetInt64("userId")
 
 	err = event.Save()
 	if err != nil {
