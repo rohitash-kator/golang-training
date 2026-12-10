@@ -10,6 +10,8 @@ func RegisterRoutes(app *gin.Engine) {
 	app.PUT("events/:id", updateEvent)
 	app.DELETE("events/:id", deleteEvent)
 
-	// Users
+	// Auth
 	app.POST("/signup", signup)
+	app.POST("/login", login)
+
 }

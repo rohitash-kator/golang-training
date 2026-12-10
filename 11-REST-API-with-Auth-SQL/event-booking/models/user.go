@@ -1,6 +1,8 @@
 package models
 
 import (
+	"errors"
+
 	"example.com/event-booking/db"
 	"example.com/event-booking/utils"
 )
@@ -34,4 +36,24 @@ func (u *User) Save() error {
 	userId, err := result.LastInsertId()
 	u.ID = userId
 	return err
+}
+
+func (u *User) ValidateCredentials() error {
+	query := "SELECT id, password FROM users WHERE email = ?"
+	row := db.DB.QueryRow(query, u.Email)
+
+	var retrievedPassword string
+	err := row.Scan(&u.ID, &retrievedPassword)
+
+	if err != nil {
+		return errors.New("Invalid credentials.")
+	}
+
+	isValidPassword := utils.CheckPasswordHash(u.Password, retrievedPassword)
+
+	if !isValidPassword {
+		return errors.New("Invalid credentials.")
+	}
+
+	return nil
 }
