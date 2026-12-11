@@ -6,7 +6,7 @@ import (
 )
 
 func RegisterRoutes(app *gin.RouterGroup) {
-	// Events
+	// Events Routes
 	eventGroup := app.Group("/events")
 	eventGroup.Use(middlewares.Authenticate)
 	eventGroup.GET("/", getEvents)
@@ -15,7 +15,11 @@ func RegisterRoutes(app *gin.RouterGroup) {
 	eventGroup.PUT("/:id", updateEvent)
 	eventGroup.DELETE("/:id", deleteEvent)
 
-	// Auth
+	// Event Registrations
+	eventGroup.POST("/:id/register", registerForEvent)
+	eventGroup.DELETE("/:id/register", cancelRegisterForEvent)
+
+	// Auth Routes
 	app.POST("/signup", signup)
 	app.POST("/login", login)
 
