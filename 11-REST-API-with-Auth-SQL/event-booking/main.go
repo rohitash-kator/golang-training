@@ -1,6 +1,8 @@
 package main
 
 import (
+	"net/http"
+
 	"example.com/event-booking/db"
 	"example.com/event-booking/routes"
 	"github.com/gin-gonic/gin" // Gin framework
@@ -12,7 +14,7 @@ func main() {
 
 	// GET, POST, PUT, PATCH, DELETE
 	app.GET("/health", func(ctx *gin.Context) {
-		ctx.JSON(200, gin.H{"message": "Server is working"})
+		ctx.JSON(http.StatusOK, gin.H{"message": "Server is working"})
 	})
 
 	apiGroup := app.Group("/api")
