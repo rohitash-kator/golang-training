@@ -1,0 +1,277 @@
+# =============================================================================
+# Go builds, caches, and test artifacts
+# =============================================================================
+
+# Compiled binaries and packages
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+*.prof
+*.cover
+*.a
+
+# Go build and coverage output
+/bin/
+/build/
+/dist/
+/out/
+/tmp/
+/coverage/
+/cover/
+coverage.out
+coverage.txt
+coverage.html
+*.coverage
+*.coverprofile
+
+# Go module, workspace, and cache data
+.gocache/
+.gomodcache/
+vendor/
+
+# =============================================================================
+# Environment variables and secrets
+# =============================================================================
+
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+
+# Secret and credential files
+*.pem
+*.key
+*.keystore
+*.jks
+*.p12
+*.pfx
+*.crt
+*.cer
+*.der
+*.p8
+*.ppk
+*.gpg
+*.asc
+.secrets/
+.credentials/
+credentials*.json
+secrets*.json
+secrets*.yaml
+secrets*.yml
+service-account*.json
+id_rsa
+id_rsa.*
+id_ed25519
+id_ed25519.*
+
+# =============================================================================
+# Databases and local data
+# =============================================================================
+
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+*.sqlite-journal
+*.sqlite-shm
+*.sqlite-wal
+*.mdb
+*.accdb
+*.realm
+
+# =============================================================================
+# Logs and runtime output
+# =============================================================================
+
+*.log
+*.log.*
+logs/
+log/
+*.pid
+*.seed
+*.pid.lock
+*.dump
+*.hprof
+core
+core.*
+
+# =============================================================================
+# Temporary, backup, and cache files
+# =============================================================================
+
+*.tmp
+*.temp
+*~
+*.bak
+*.backup
+*.old
+*.orig
+*.rej
+*.swp
+*.swo
+.cache/
+.temp/
+tmp/
+temp/
+.sass-cache/
+.eslintcache
+.stylelintcache
+.nyc_output/
+.pytest_cache/
+__pycache__/
+*.py[cod]
+.mypy_cache/
+.ruff_cache/
+
+# =============================================================================
+# macOS system files
+# =============================================================================
+
+.DS_Store
+.DS_Store?
+.AppleDouble
+.LSOverride
+.Spotlight-V100/
+.Trashes/
+._*
+.DocumentRevisions-V100/
+.fseventsd/
+.TemporaryItems/
+.VolumeIcon.icns
+.apdisk/
+
+# =============================================================================
+# Windows system files
+# =============================================================================
+
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+*.cab
+*.msi
+*.msix
+*.msm
+*.msp
+
+# =============================================================================
+# Linux system files
+# =============================================================================
+
+.directory
+*~
+
+# =============================================================================
+# Editors and IDEs
+# =============================================================================
+
+# Visual Studio Code (keep intentional repository settings if needed)
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+
+.idea/
+*.iml
+*.ipr
+*.iws
+.project
+.classpath
+.settings/
+.factorypath
+.history/
+.ionide/
+.fleet/
+
+# Vim, Emacs, and Sublime
+.vim/
+.nvim/
+[._]*.s[a-v][a-z]
+[._]*sw[a-p]
+[._]s[a-v][a-z]
+[._]sw[a-p]
+*~
+\#*\#
+/.emacs.desktop
+/.emacs.desktop.lock
+*.elc
+auto-save-list/
+tramp/
+.\#*
+*.sublime-workspace
+*.sublime-project
+
+# =============================================================================
+# Node and frontend tooling (if examples are added)
+# =============================================================================
+
+node_modules/
+.npm/
+.pnpm-store/
+.yarn/cache/
+.yarn/unplugged/
+.parcel-cache/
+.next/
+.nuxt/
+dist/
+
+# =============================================================================
+# Containers and infrastructure local state
+# =============================================================================
+
+.docker/
+.terraform/
+.terraform.lock.hcl
+terraform.tfstate
+terraform.tfstate.*
+*.tfvars
+*.tfvars.json
+*.tfplan
+.vagrant/
+.kube/
+
+# =============================================================================
+# Package manager and language package files
+# =============================================================================
+
+*.class
+*.jar
+*.war
+*.ear
+.gradle/
+target/
+venv/
+.venv/
+env/
+ENV/
+pip-wheel-metadata/
+*.egg-info/
+
+# =============================================================================
+# Archives and downloadable artifacts
+# =============================================================================
+
+*.7z
+*.gz
+*.gzip
+*.bz2
+*.bzip2
+*.xz
+*.lz
+*.lz4
+*.rar
+*.tar
+*.tgz
+*.tbz
+*.zip
