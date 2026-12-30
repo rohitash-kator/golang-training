@@ -1,4 +1,4 @@
-module example.com/web-service-gin
+module web-service-gin
 
 go 1.27.3
 
